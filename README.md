@@ -38,6 +38,10 @@ Use `--no-autostart` to disable an existing login entry. Audio download and logi
 3. Download the five Diyanet recordings in Settings if you have not already done so, and save.
 4. Try a **Listen** button to confirm your speakers and volume work. **Stop ezan** ends playback.
 
+Ezan always starts quietly (like the system volume at 15%), whatever your Ubuntu volume is set to, and gradually rises to your selected volume over the first 10 seconds, including Listen previews. Vakit cannot read or change a TV's own volume, so on HDMI the fade is relative to the TV's setting. The Volume slider sets how loud ezan sounds, independent of the system volume; if the system volume is lower than that, ezan stays at the system level rather than distorting.
+
+Ezan plays on the output chosen in Ubuntu's Sound settings, such as a TV over HDMI, even if Ubuntu has briefly fallen back to the laptop speakers because that output blinked out. If the chosen output is not present at all, ezan plays on the current default so it is never silently missed. Each ezan logs the output it used (`journalctl --user | grep "Vakit ezan output"`).
+
 No location is inferred from your IP or silently selected. Without a saved district, no calls are scheduled. The master switch pauses all calls; Settings can disable individual prayers.
 
 ## Pause other media during ezan
